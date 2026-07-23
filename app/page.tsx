@@ -99,6 +99,7 @@ export default function Home(){
  const trafficOnly=selected.length>0&&selected.every(o=>o?.category==="Traffic");
  const route=useMemo(()=>{const nt=selected.filter(o=>o?.category==="Nontraffic").length,mc=selected.filter(o=>o?.category==="Misconduct").length,mj=selected.filter(o=>o?.category==="Major misconduct").length,codes=new Set(selected.map(o=>o?.code));if(pending==="yes")return["PROCESSING HOLD","Obtain final disposition and complete court requirements before routing."];if(trafficOnly)return["TRAFFIC ONLY — NO WAIVER","Traffic offenses alone do not require a conduct waiver, commander memo, or police record checks. Verify final disposition and civil-restraint status."];if(codes.has("414"))return["WAIVER NOT AUTHORIZED","Offense 414 is identified as a qualifying Lautenberg conviction in the source table. Obtain the required legal determination."];if(mj||codes.has("308")||codes.has("301")||codes.has("408")||codes.has("433"))return["CG, USARD REVIEW","Higher-headquarters suitability review indicated. Major misconduct convictions or adverse dispositions also require a waiver."];if(mc>=2||nt+mc>=4)return["BATTALION REVIEW",mc>=2||nt>=5||mc===1&&nt>=4?"Suitability review and conduct waiver indicated.":"Suitability review indicated; selected charges do not independently meet the paragraph 4-6 waiver threshold."];if(codes.has("309")||codes.has("317")||nt>=5)return["BATTALION WAIVER","Conduct waiver indicated under AR 601-210, paragraph 4-6."];if(selected.length)return["SUITABILITY REVIEW","Any nontraffic criminal history, regardless of disposition, requires suitability review before testing or MEPS projection."];return["NO WAIVER INDICATED","No completed charge entered. Continue normal screening."]},[selected,pending,trafficOnly]);
  const commanderMemoNeeded=selected.length>0&&!trafficOnly&&(route[0]==="BATTALION WAIVER"||route[0]==="CG, USARD REVIEW"||route[1].includes("conduct waiver indicated"));
+ const selectedAgencies=Array.from(new Set(completedCharges.map(charge=>charge.agencyId).filter(id=>id!=="none"))).map(id=>lawEnforcementAgencies.find(item=>item.id===id)).filter((agency):agency is NonNullable<typeof agency>=>Boolean(agency));
  const sortedMed=useMemo(()=>med.map((item,index)=>({item,index,pulhes:pulhesFor(item[0])})).sort((a,b)=>pulhesOrder.indexOf(a.pulhes)-pulhesOrder.indexOf(b.pulhes)||a.item[0].localeCompare(b.item[0])),[]);
  const sortedDodi=useMemo(()=>dodiConditionGroups.map(item=>({item,pulhes:pulhesForDodi(item.system)})).sort((a,b)=>pulhesOrder.indexOf(a.pulhes)-pulhesOrder.indexOf(b.pulhes)||a.item.system.localeCompare(b.item.system)||a.item.title.localeCompare(b.item.title)),[]);
  const combinedMedicalRows=useMemo(()=>[...sortedMed.map(row=>({kind:"guide" as const,pulhes:row.pulhes,name:row.item[0],search:`${row.item[0]} ${row.item[1]} ${codesFor(row.item[0]).join(" ")}`,row})),...sortedDodi.map(row=>({kind:"dodi" as const,pulhes:row.pulhes,name:row.item.title,search:`${row.item.searchText} ${getDodiIcdCodes(row.item.system,row.item.searchText).join(" ")}`,row}))].sort((a,b)=>pulhesOrder.indexOf(a.pulhes)-pulhesOrder.indexOf(b.pulhes)||a.name.localeCompare(b.name)),[sortedMed,sortedDodi]);
@@ -183,8 +184,8 @@ export default function Home(){
 <Card t="Reference Library" d="Review AR, UR, DoDI, and supporting sources" i="▣" go={()=>setV("references")}/>
 </div>
 </>}
- {v==="applemdt"&&<Module k="APPLICANT PREQUALIFICATION / 00" t="APPLEMDT applicant screening" d="Work through the Army interview qualification areas, identify items requiring recruiter review, and print a completed prequalification summary."><AppleMdt applicantName={applicantName}/></Module>}
- {v==="medical"&&<Module k="PACKET BUILDER / 01" t="Medical condition finder" d="Search one combined library, review the guidance, and build the applicant's complete document checklist.">
+ {v==="applemdt"&&<Module workspace="applemdt" k="APPLICANT PREQUALIFICATION / 00" t="APPLEMDT applicant screening" d="Work through the Army interview qualification areas, identify items requiring recruiter review, and print a completed prequalification summary."><AppleMdt applicantName={applicantName}/></Module>}
+ {v==="medical"&&<Module workspace="medical" k="PACKET BUILDER / 01" t="Medical condition finder" d="Search one combined library, review the guidance, and build the applicant's complete document checklist.">
 <div className={`medical-mobile medical-tab-${medicalTab}`}>
 <nav className="medical-mobile-tabs" aria-label="Medical workflow">
 <button className={medicalTab==="search"?"active":""} onClick={()=>setMedicalTab("search")}><b>1</b><span>FIND</span></button>
@@ -308,7 +309,7 @@ export default function Home(){
 </section>
 </div>
 </Module>}
- {v==="moral"&&<Module k="ROUTING TOOL / 02" t="Moral waiver finder" d="List every charge, estimate the pathway, and build a paragraph-format applicant statement.">
+ {v==="moral"&&<Module workspace="moral" k="ROUTING TOOL / 02" t="Moral waiver finder" d="List every charge, estimate the pathway, and build a paragraph-format applicant statement.">
 <div className={`moral-mobile moral-tab-${moralTab}`}>
 <nav className="moral-mobile-tabs" aria-label="Moral workflow">
 <button className={moralTab==="charges"?"active":""} onClick={()=>setMoralTab("charges")}><b>{completedCharges.length}</b><span>CHARGES</span></button>
@@ -370,6 +371,7 @@ export default function Home(){
 <small>{o?.category} · OFFENSE: {displayDate(charges.filter(charge=>charge.code)[i]?.offenseDate||"")} · DISPOSITION: {charges.filter(charge=>charge.code)[i]?.disposition||"Not entered"} · {displayDate(charges.filter(charge=>charge.code)[i]?.dispositionDate||"")}</small>
 </div>):<p>No completed charges.</p>}</div>
 <Source>AR 601-210, 20 Mar 2026, table 4-1 and para 4-28e(1)</Source>
+{selectedAgencies.length>0&&<section className="agency-screen"><small>ARRESTING-AGENCY RECORDS CONTACT</small>{selectedAgencies.map(agency=><article key={agency.id}><h3>{agency.name}</h3><p><b>Phone:</b> {agency.phone}</p><p><b>Records POC:</b> {agency.poc}</p><p><b>Address:</b> {agency.address}</p><p><b>Email:</b> {agency.email}</p><p><b>Fax:</b> {agency.fax}</p></article>)}</section>}
 <hr/>{trafficOnly?<div className="traffic-guidance">
 <h3>Traffic-offense handling</h3>
 <ul>
@@ -429,7 +431,7 @@ export default function Home(){
 </div>
 <div id="moral-export-sheet" className="moral-export-content">
 <pre>{moralStatementText}</pre>
-<section className="agency-printout"><h3>ARRESTING-AGENCY RECORDS CONTACTS</h3>{Array.from(new Set(completedCharges.map(charge=>charge.agencyId).filter(id=>id!=="none"))).map(id=>{const agency=lawEnforcementAgencies.find(item=>item.id===id);return agency&&<article key={agency.id}><h4>{agency.name}</h4><dl><div><dt>Records POC</dt><dd>{agency.poc}</dd></div><div><dt>Address</dt><dd>{agency.address}</dd></div><div><dt>Email</dt><dd>{agency.email}</dd></div><div><dt>Fax</dt><dd>{agency.fax}</dd></div><div><dt>Phone</dt><dd>{agency.phone}</dd></div><div><dt>Source / verification</dt><dd>{agency.source}</dd></div></dl></article>})}{!completedCharges.some(charge=>charge.agencyId!=="none")&&<p>No arresting agency selected.</p>}<small>Records contacts can change. Verify details on the agency's official website before transmitting personal information or records requests.</small></section>
+<section className="agency-printout"><h3>ARRESTING-AGENCY RECORDS CONTACTS</h3>{selectedAgencies.map(agency=><article key={agency.id}><h4>{agency.name}</h4><dl><div><dt>Records POC</dt><dd>{agency.poc}</dd></div><div><dt>Address</dt><dd>{agency.address}</dd></div><div><dt>Email</dt><dd>{agency.email}</dd></div><div><dt>Fax</dt><dd>{agency.fax}</dd></div><div><dt>Phone</dt><dd>{agency.phone}</dd></div><div><dt>Source / verification</dt><dd>{agency.source}</dd></div></dl></article>)}{selectedAgencies.length===0&&<p>No arresting agency selected.</p>}<small>Records contacts can change. Verify details on the agency's official website before transmitting personal information or records requests.</small></section>
 </div>
 {commanderMemoNeeded&&<button className="primary memo-transfer" onClick={buildMemoFromApplicant}>USE STATEMENT TO BUILD COMMANDER MEMO →</button>}</div>
 </div>
@@ -701,7 +703,7 @@ function Card({t,d,i,go}:{t:string,d:string,i:string,go:()=>void}){return <butto
 </div>
 <b>→</b>
 </button>}
-function Module({k,t,d,children}:{k:string,t:string,d:string,children:ReactNode}){return <section className="module">
+function Module({k,t,d,children,workspace}:{k:string,t:string,d:string,children:ReactNode,workspace?:string}){return <section className={`module${workspace?` ${workspace}-workspace`:""}`}>
 <header>
 <span>{k}</span>
 <h1>{t}</h1>
