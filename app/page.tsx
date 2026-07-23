@@ -100,6 +100,7 @@ export default function Home(){
  const route=useMemo(()=>{const nt=selected.filter(o=>o?.category==="Nontraffic").length,mc=selected.filter(o=>o?.category==="Misconduct").length,mj=selected.filter(o=>o?.category==="Major misconduct").length,codes=new Set(selected.map(o=>o?.code));if(pending==="yes")return["PROCESSING HOLD","Obtain final disposition and complete court requirements before routing."];if(trafficOnly)return["TRAFFIC ONLY — NO WAIVER","Traffic offenses alone do not require a conduct waiver, commander memo, or police record checks. Verify final disposition and civil-restraint status."];if(codes.has("414"))return["WAIVER NOT AUTHORIZED","Offense 414 is identified as a qualifying Lautenberg conviction in the source table. Obtain the required legal determination."];if(mj||codes.has("308")||codes.has("301")||codes.has("408")||codes.has("433"))return["CG, USARD REVIEW","Higher-headquarters suitability review indicated. Major misconduct convictions or adverse dispositions also require a waiver."];if(mc>=2||nt+mc>=4)return["BATTALION REVIEW",mc>=2||nt>=5||mc===1&&nt>=4?"Suitability review and conduct waiver indicated.":"Suitability review indicated; selected charges do not independently meet the paragraph 4-6 waiver threshold."];if(codes.has("309")||codes.has("317")||nt>=5)return["BATTALION WAIVER","Conduct waiver indicated under AR 601-210, paragraph 4-6."];if(selected.length)return["SUITABILITY REVIEW","Any nontraffic criminal history, regardless of disposition, requires suitability review before testing or MEPS projection."];return["NO WAIVER INDICATED","No completed charge entered. Continue normal screening."]},[selected,pending,trafficOnly]);
  const commanderMemoNeeded=selected.length>0&&!trafficOnly&&(route[0]==="BATTALION WAIVER"||route[0]==="CG, USARD REVIEW"||route[1].includes("conduct waiver indicated"));
  const selectedAgencies=Array.from(new Set(completedCharges.map(charge=>charge.agencyId).filter(id=>id!=="none"))).map(id=>lawEnforcementAgencies.find(item=>item.id===id)).filter((agency):agency is NonNullable<typeof agency>=>Boolean(agency));
+ const moralPrintReady=completedCharges.length>0||selectedAgencies.length>0||Boolean(moralStatement.circumstances||moralStatement.learned||moralStatement.prevention);
  const sortedMed=useMemo(()=>med.map((item,index)=>({item,index,pulhes:pulhesFor(item[0])})).sort((a,b)=>pulhesOrder.indexOf(a.pulhes)-pulhesOrder.indexOf(b.pulhes)||a.item[0].localeCompare(b.item[0])),[]);
  const sortedDodi=useMemo(()=>dodiConditionGroups.map(item=>({item,pulhes:pulhesForDodi(item.system)})).sort((a,b)=>pulhesOrder.indexOf(a.pulhes)-pulhesOrder.indexOf(b.pulhes)||a.item.system.localeCompare(b.item.system)||a.item.title.localeCompare(b.item.title)),[]);
  const combinedMedicalRows=useMemo(()=>[...sortedMed.map(row=>({kind:"guide" as const,pulhes:row.pulhes,name:row.item[0],search:`${row.item[0]} ${row.item[1]} ${codesFor(row.item[0]).join(" ")}`,row})),...sortedDodi.map(row=>({kind:"dodi" as const,pulhes:row.pulhes,name:row.item.title,search:`${row.item.searchText} ${getDodiIcdCodes(row.item.system,row.item.searchText).join(" ")}`,row}))].sort((a,b)=>pulhesOrder.indexOf(a.pulhes)-pulhesOrder.indexOf(b.pulhes)||a.name.localeCompare(b.name)),[sortedMed,sortedDodi]);
@@ -192,6 +193,10 @@ export default function Home(){
 <button className={medicalTab==="detail"?"active":""} onClick={()=>setMedicalTab("detail")}><b>2</b><span>DETAILS</span></button>
 <button className={medicalTab==="checklist"?"active":""} onClick={()=>{setMedicalPacketOpen(true);setMedicalTab("checklist")}}><b>{packetConditions.length}</b><span>CHECKLIST & PRINT</span></button>
 </nav>
+<div className="desktop-print-bar">
+<div><small>COMPREHENSIVE MEDICAL CHECKLIST</small><b>{packetConditions.length} {packetConditions.length===1?"condition":"conditions"} selected</b></div>
+<button disabled={!packetConditions.length} onClick={()=>{setMedicalPacketOpen(true);window.setTimeout(()=>window.print(),150)}}>{packetConditions.length?"PRINT MEDICAL CHECKLIST":"ADD A CONDITION TO PRINT"}</button>
+</div>
 <section className="unified-medical-search">
 <header>
 <div>
@@ -316,6 +321,10 @@ export default function Home(){
 <button className={moralTab==="result"?"active":""} onClick={()=>setMoralTab("result")}><b>2</b><span>WAIVER RESULT</span></button>
 <button className={moralTab==="statement"?"active":""} onClick={()=>{setMoralStatementOpen(true);setMoralTab("statement")}}><b>3</b><span>STATEMENT & PRINT</span></button>
 </nav>
+<div className="desktop-print-bar">
+<div><small>MORAL APPLICANT PACKET</small><b>Statement and selected agency contact information</b></div>
+<button disabled={!moralPrintReady} onClick={()=>{setMoralStatementOpen(true);setMoralStatementView("preview");window.setTimeout(()=>window.print(),150)}}>{moralPrintReady?"PRINT MORAL STATEMENT":"ADD A CHARGE OR STATEMENT TO PRINT"}</button>
+</div>
 <div className="twocol">
 <div className="form charge-builder">
 <div className="charge-header">

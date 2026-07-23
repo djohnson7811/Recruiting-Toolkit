@@ -1,3 +1,8 @@
+/* Desktop-only print controls are hidden on phone layouts. */
+.desktop-print-bar {
+  display: none;
+}
+
 @media (min-width: 1100px) {
   html,
   body {
@@ -239,6 +244,54 @@
   .mobile-next,
   .section-toggle {
     display: none !important;
+  }
+
+  .desktop-print-bar {
+    min-height: 44px;
+    margin: 0 0 8px;
+    padding: 7px 8px 7px 13px;
+    border: 1px solid #63703b;
+    background: linear-gradient(90deg, #172016, #10150f);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .desktop-print-bar small,
+  .desktop-print-bar b {
+    display: block;
+  }
+
+  .desktop-print-bar small {
+    color: #b9c96a;
+    font: 900 8px var(--font-geist-mono);
+    letter-spacing: 0.1em;
+  }
+
+  .desktop-print-bar b {
+    margin-top: 2px;
+    color: #edf0e7;
+    font-size: 11px;
+  }
+
+  .desktop-print-bar button {
+    min-width: 220px;
+    min-height: 32px;
+    border: 1px solid #ffcc01;
+    background: #ffcc01;
+    color: #10130f;
+    padding: 7px 13px;
+    font-size: 9px;
+    font-weight: 950;
+    cursor: pointer;
+  }
+
+  .desktop-print-bar button:disabled {
+    border-color: #596051;
+    background: #292e28;
+    color: #92988e;
+    cursor: not-allowed;
   }
 
   .medical-mobile .unified-medical-search,
@@ -485,9 +538,9 @@
 
   .medical-workspace .medical-list,
   .medical-workspace .split > .detail {
-    height: calc(100vh - 312px);
+    height: calc(100vh - 364px);
     min-height: 0;
-    max-height: calc(100vh - 312px);
+    max-height: calc(100vh - 364px);
   }
 
   .medical-workspace .medical-packet-builder {
@@ -495,7 +548,7 @@
   }
 
   .moral-workspace .twocol {
-    height: calc(100vh - 166px);
+    height: calc(100vh - 218px);
   }
 
   .moral-workspace .charge-builder,
@@ -548,6 +601,12 @@
 
   .work > footer {
     margin-top: 24px;
+  }
+}
+
+@media print {
+  .desktop-print-bar {
+    display: none !important;
   }
 }
 
