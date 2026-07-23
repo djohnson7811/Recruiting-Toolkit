@@ -1,0 +1,448 @@
+@media (min-width: 1100px) {
+  html,
+  body {
+    min-width: 1100px;
+    background: #090c09;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 82% 0%, rgba(98, 112, 55, 0.18), transparent 32rem),
+      linear-gradient(135deg, #0b0e0b 0%, #11160f 55%, #080a08 100%);
+  }
+
+  .shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 238px minmax(0, 1fr);
+  }
+
+  .shell > aside {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 238px;
+    height: 100vh;
+    padding: 28px 18px 22px;
+    border: 0;
+    border-right: 1px solid #3f4937;
+    background: rgba(6, 9, 6, 0.98);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  .mark {
+    display: block;
+    margin: 0 0 28px;
+    padding: 0 10px 24px;
+    border-bottom: 1px solid #30372e;
+    text-align: left;
+  }
+
+  .mark i {
+    margin: 7px 0 0;
+  }
+
+  .shell aside nav {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    gap: 6px;
+    overflow: visible;
+  }
+
+  .nav {
+    width: 100%;
+    min-width: 0;
+    min-height: 54px;
+    padding: 8px 12px;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    place-items: center start;
+    gap: 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: left;
+  }
+
+  .nav b {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+  }
+
+  .nav.active {
+    border-color: #8b9849;
+    background: linear-gradient(90deg, #263219, #171d13);
+    color: #ffcc01;
+  }
+
+  .shell aside > small {
+    display: block;
+    margin-top: auto;
+    padding: 14px 10px 0;
+    border-top: 1px solid #30372e;
+    text-align: left;
+  }
+
+  .work {
+    grid-column: 2;
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0 34px 30px;
+  }
+
+  .top {
+    position: sticky;
+    top: 0;
+    height: 74px;
+    margin: 0;
+    padding: 0;
+    background: rgba(9, 12, 9, 0.93);
+    backdrop-filter: blur(14px);
+    z-index: 50;
+  }
+
+  .top > button {
+    font-size: 22px;
+  }
+
+  .hero {
+    padding: 30px 0 18px;
+  }
+
+  .hero h1 {
+    max-width: 980px;
+    margin: 8px 0;
+    font-size: clamp(48px, 5vw, 72px);
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .mobile-app-banner {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: center;
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border: 1px solid #626d39;
+    background: linear-gradient(90deg, #1e2717, #141914);
+  }
+
+  .mobile-app-banner b {
+    padding-right: 16px;
+    border-right: 1px solid #596238;
+  }
+
+  .mobile-app-banner span {
+    margin: 0;
+    font-size: 11px;
+  }
+
+  .applicant-bar {
+    grid-template-columns: minmax(180px, 0.55fr) minmax(320px, 1fr) auto;
+    padding: 16px 18px;
+  }
+
+  .applicant-bar p {
+    grid-column: 1 / -1;
+  }
+
+  .applicant-workflow {
+    padding: 18px;
+  }
+
+  .applicant-workflow > header {
+    flex-direction: row;
+  }
+
+  .applicant-workflow > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 12px;
+  }
+
+  .card {
+    min-height: 156px;
+    grid-template-columns: 48px 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .card > span {
+    width: 44px;
+    height: 54px;
+    font-size: 25px;
+  }
+
+  .card h2 {
+    font-size: 23px;
+  }
+
+  .card p {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .card small {
+    margin-top: 10px;
+    padding-top: 9px;
+  }
+
+  .card > b {
+    grid-column: 1 / -1;
+    justify-self: end;
+    font-size: 20px;
+  }
+
+  .module {
+    max-width: 1680px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 26px 0 18px;
+  }
+
+  .module > header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 24px;
+    align-items: end;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #3d4637;
+  }
+
+  .module h1 {
+    margin: 5px 0;
+    font-size: clamp(38px, 3.5vw, 54px);
+  }
+
+  .module header p {
+    max-width: 950px;
+  }
+
+  .medical-mobile-tabs,
+  .moral-mobile-tabs,
+  .mobile-next,
+  .section-toggle {
+    display: none !important;
+  }
+
+  .medical-mobile .unified-medical-search,
+  .medical-mobile .pulhes-filters,
+  .medical-mobile .split,
+  .medical-mobile .split > .medical-list,
+  .medical-mobile .split > .detail,
+  .medical-mobile .medical-packet-builder,
+  .moral-mobile .twocol,
+  .moral-mobile .twocol > .charge-builder,
+  .moral-mobile .twocol > .route,
+  .moral-mobile > .moral-statement {
+    display: grid !important;
+  }
+
+  .unified-medical-search {
+    padding: 16px 18px;
+  }
+
+  .unified-medical-search > header {
+    grid-template-columns: minmax(460px, 1.35fr) minmax(360px, 0.65fr);
+    gap: 28px;
+  }
+
+  .pulhes-filters {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(72px, 1fr));
+    gap: 8px;
+    overflow: visible;
+  }
+
+  .pulhes-filters button {
+    min-height: 42px;
+  }
+
+  .medical-mobile .split {
+    grid-template-columns: minmax(420px, 0.88fr) minmax(560px, 1.12fr) !important;
+    gap: 14px;
+    align-items: start;
+  }
+
+  .medical-list,
+  .medical-mobile .split > .detail {
+    min-height: 580px;
+    max-height: calc(100vh - 285px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .medical-list {
+    padding: 6px;
+  }
+
+  .medical-list button {
+    min-height: 66px;
+  }
+
+  .medical-mobile .split > .detail {
+    padding: 20px;
+  }
+
+  .medical-packet-builder {
+    margin-top: 14px;
+  }
+
+  .medical-packet-builder > header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .moral-mobile .twocol {
+    grid-template-columns: minmax(620px, 1.35fr) minmax(390px, 0.65fr) !important;
+    gap: 14px;
+    align-items: start;
+  }
+
+  .charge-builder,
+  .route {
+    min-height: 560px;
+    max-height: calc(100vh - 220px);
+    overflow-y: auto;
+  }
+
+  .charge-builder {
+    padding: 18px;
+  }
+
+  .charge-fields {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .charge-court-fields {
+    grid-template-columns: minmax(160px, 0.55fr) minmax(260px, 1fr) minmax(160px, 0.55fr);
+  }
+
+  .route {
+    position: sticky;
+    top: 88px;
+    padding: 20px;
+  }
+
+  .moral-statement {
+    margin-top: 14px;
+  }
+
+  .moral-statement > header {
+    display: flex !important;
+  }
+
+  .moral-statement .statement-grid {
+    display: grid !important;
+    grid-template-columns: minmax(480px, 0.85fr) minmax(560px, 1.15fr) !important;
+  }
+
+  .memo {
+    grid-template-columns: minmax(460px, 0.78fr) minmax(620px, 1.22fr) !important;
+    align-items: start;
+  }
+
+  .memo > .form {
+    position: sticky;
+    top: 90px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
+
+  .tattoo-layout {
+    grid-template-columns: minmax(340px, 0.7fr) minmax(700px, 1.3fr) !important;
+    align-items: start;
+  }
+
+  .tattoo-detail {
+    position: sticky;
+    top: 88px;
+    max-height: calc(100vh - 115px);
+    overflow-y: auto;
+  }
+
+  .tattoo-row-card > div {
+    grid-template-columns: minmax(180px, 0.55fr) 1fr 1fr !important;
+  }
+
+  .icd-workspace {
+    grid-template-columns: minmax(390px, 0.72fr) minmax(650px, 1.28fr) !important;
+  }
+
+  .code-table.interactive {
+    max-height: calc(100vh - 280px);
+  }
+
+  .icd-guide {
+    top: 88px;
+    max-height: calc(100vh - 115px);
+    overflow-y: auto;
+  }
+
+  .dbm-layout {
+    grid-template-columns: minmax(620px, 1.15fr) minmax(430px, 0.85fr) !important;
+  }
+
+  .dbm-result {
+    top: 88px;
+  }
+
+  .dbm-questions fieldset > div {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .applemdt-sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .applemdt-fields {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .applemdt-intro {
+    flex-direction: row;
+    align-items: start;
+  }
+
+  .refs {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .work > footer {
+    margin-top: 24px;
+  }
+}
+
+@media (min-width: 1500px) {
+  .shell {
+    grid-template-columns: 254px minmax(0, 1fr);
+  }
+
+  .shell > aside {
+    width: 254px;
+  }
+
+  .work {
+    padding-right: 48px;
+    padding-left: 48px;
+  }
+
+  .cards {
+    gap: 16px;
+  }
+}

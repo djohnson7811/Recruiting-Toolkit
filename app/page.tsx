@@ -153,7 +153,7 @@ export default function Home(){
 </h1>
 <p>Identify likely records, routing, and memo requirements before processing begins.</p>
 </div>
-<aside className="mobile-app-banner"><b>BUILT FOR RECRUITER PHONES</b><span>For quicker access, open this page in your phone browser and choose “Add to Home Screen.”</span></aside>
+<aside className="mobile-app-banner"><b>DESKTOP RECRUITER WORKSPACE</b><span>Use the wider workspace to review applicant sections, compare guidance, and prepare printable packets with less scrolling.</span></aside>
 <section className="applicant-bar">
 <div>
 <small>CURRENT APPLICANT</small>

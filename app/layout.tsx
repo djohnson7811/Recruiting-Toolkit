@@ -13,6 +13,7 @@ import "./mobile-first.css";
 import "./medical-mobile.css";
 import "./moral-mobile.css";
 import "./export-image.css";
+import "./desktop-workspace.css";
 
 const repositoryBase =
   process.env.GITHUB_ACTIONS === "true" ? "/Recruiting-Toolkit" : "";
