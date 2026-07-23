@@ -1,0 +1,196 @@
+.moral-mobile-tabs {
+  position: sticky;
+  top: 58px;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 0.8fr 1fr 1.35fr;
+  gap: 5px;
+  margin: 0 0 10px;
+  padding: 7px 0;
+  background: #080b08;
+}
+
+.moral-mobile-tabs button {
+  min-width: 0;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #535b4e;
+  border-radius: 7px;
+  background: #171c16;
+  color: #cdd2c8;
+  padding: 7px 5px;
+  cursor: pointer;
+}
+
+.moral-mobile-tabs button b {
+  min-width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #30382a;
+  color: #cbd777;
+  font: 900 9px var(--font-geist-mono);
+}
+
+.moral-mobile-tabs button span {
+  overflow: hidden;
+  font-size: 8px;
+  font-weight: 950;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.moral-mobile-tabs button.active {
+  border-color: #ffcc01;
+  background: #27301b;
+  color: #ffcc01;
+}
+
+.moral-mobile-tabs button.active b {
+  background: #ffcc01;
+  color: #111;
+}
+
+.mobile-next {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 12px;
+  border: 1px solid #8b953f;
+  border-radius: 6px;
+  background: #ffcc01;
+  color: #111;
+  padding: 12px;
+  font-size: 11px;
+  font-weight: 950;
+  cursor: pointer;
+}
+
+.moral-tab-charges .twocol {
+  display: block;
+}
+
+.moral-tab-charges .twocol > .route,
+.moral-tab-charges .twocol > .mobile-next,
+.moral-tab-charges > .moral-statement {
+  display: none;
+}
+
+.moral-tab-result .twocol {
+  display: block;
+}
+
+.moral-tab-result .twocol > .charge-builder,
+.moral-tab-result > .moral-statement {
+  display: none;
+}
+
+.moral-tab-result .twocol > .route {
+  display: block;
+}
+
+.moral-tab-statement > .twocol {
+  display: none;
+}
+
+.moral-tab-statement > .moral-statement {
+  display: block;
+  margin-top: 0;
+}
+
+.moral-tab-statement > .moral-statement > .section-toggle {
+  display: none;
+}
+
+.moral-tab-statement .moral-statement > header {
+  margin: 0 0 12px;
+  padding: 13px;
+  border: 1px solid #58614f;
+  background: #171c16;
+}
+
+.moral-tab-statement .statement-grid {
+  display: block;
+}
+
+.statement-view-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.statement-view-tabs button {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #59624f;
+  border-radius: 6px;
+  background: #171c16;
+  color: #d1d6cc;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.statement-view-tabs button b {
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #30382a;
+  color: #cad676;
+  font: 900 9px var(--font-geist-mono);
+}
+
+.statement-view-tabs button span {
+  font-size: 8px;
+  font-weight: 950;
+}
+
+.statement-view-tabs button.active {
+  border-color: #ffcc01;
+  background: #27301b;
+  color: #ffcc01;
+}
+
+.statement-view-tabs button.active b {
+  background: #ffcc01;
+  color: #111;
+}
+
+.statement-view-write > .statement-paper {
+  display: none;
+}
+
+.statement-view-preview > .form {
+  display: none;
+}
+
+.statement-view-preview > .statement-paper {
+  display: block;
+}
+
+.moral-tab-statement .statement-grid > .form,
+.moral-tab-statement .statement-paper {
+  margin-bottom: 12px;
+}
+
+@media print {
+  .moral-mobile-tabs,
+  .mobile-next,
+  .statement-view-tabs {
+    display: none !important;
+  }
+
+  .moral-tab-statement > .moral-statement,
+  .moral-tab-statement .statement-grid,
+  .moral-tab-statement .statement-paper {
+    display: block !important;
+  }
+}

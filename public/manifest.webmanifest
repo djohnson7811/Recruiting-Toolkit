@@ -1,0 +1,19 @@
+{
+  "name": "Recruiting Toolkit",
+  "short_name": "Recruiting Toolkit",
+  "description": "Mobile-first recruiter decision support for APPLEMDT, medical, moral, tattoo, and waiver workflows.",
+  "start_url": "/Recruiting-Toolkit/",
+  "scope": "/Recruiting-Toolkit/",
+  "display": "standalone",
+  "background_color": "#080b08",
+  "theme_color": "#080b08",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

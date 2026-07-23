@@ -1,0 +1,17 @@
+:root {
+  --sand: #ffcc01;
+}
+
+.tattoo-tabs b,
+.applicant-workflow > header h2,
+.dbm-questions > header h2,
+.dbm-result > header h2 {
+  color: #ffcc01;
+}
+
+.applemdt-fields input[readonly] {
+  border-color: #8b953f;
+  background: #202719;
+  color: #ffcc01;
+  font-weight: 900;
+}

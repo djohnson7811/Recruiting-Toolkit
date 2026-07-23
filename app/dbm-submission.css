@@ -1,0 +1,58 @@
+.dbm-layout.questions-only {
+  display: block;
+}
+
+.dbm-layout.questions-only .dbm-questions {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.dbm-applicant-note {
+  margin: 16px 0 0;
+  padding: 11px;
+  border-left: 3px solid #8d9950;
+  background: #20271c;
+  color: #d7dcd1;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.dbm-question-actions {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.dbm-submit,
+.dbm-question-actions .dbm-clear {
+  width: 100%;
+  margin: 0;
+  border: 1px solid #758043;
+  padding: 11px;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.dbm-submit {
+  background: #c8dc6f;
+  color: #0a0d09;
+}
+
+.dbm-question-actions .dbm-clear {
+  background: #242c1d;
+  color: #dce3c5;
+}
+
+.dbm-submit:disabled,
+.dbm-question-actions .dbm-clear:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+  .dbm-question-actions {
+    grid-template-columns: 1fr;
+  }
+}

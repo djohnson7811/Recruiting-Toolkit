@@ -1,0 +1,447 @@
+html {
+  background: #080b08;
+}
+
+body {
+  min-width: 320px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.shell {
+  min-height: 100dvh;
+  display: block;
+}
+
+.shell > aside {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  height: 76px;
+  padding: 5px 8px max(5px, env(safe-area-inset-bottom));
+  border: 0;
+  border-top: 1px solid #4f5749;
+  background: rgba(8, 11, 8, 0.98);
+  display: block;
+  z-index: 100;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.shell > aside::-webkit-scrollbar {
+  display: none;
+}
+
+.mark,
+.shell aside > small {
+  display: none;
+}
+
+.shell aside nav {
+  width: max-content;
+  min-width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  gap: 3px;
+}
+
+.nav {
+  width: 70px;
+  min-width: 70px;
+  min-height: 62px;
+  padding: 5px 3px;
+  border-radius: 7px;
+  gap: 0;
+  font-size: 9px;
+  touch-action: manipulation;
+}
+
+.nav b {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.nav.active {
+  border-color: #8c984b;
+  background: #263019;
+  color: #ffcc01;
+}
+
+.work {
+  width: 100%;
+  max-width: 680px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 0 12px calc(96px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  height: 58px;
+  margin: 0 -12px;
+  padding: env(safe-area-inset-top) 12px 0;
+  border-bottom: 1px solid #725f25;
+  background: rgba(8, 11, 8, 0.97);
+  backdrop-filter: blur(10px);
+  z-index: 50;
+}
+
+.top > button {
+  font-size: 18px;
+}
+
+.top > div {
+  padding: 7px 8px;
+  font-size: 8px;
+}
+
+.hero {
+  padding: 24px 2px 16px;
+}
+
+.hero > span,
+.module > header > span {
+  font-size: 9px;
+}
+
+.hero h1 {
+  margin: 6px 0;
+  font-size: clamp(38px, 12vw, 54px);
+}
+
+.hero p {
+  font-size: 14px;
+}
+
+.module {
+  padding: 22px 0 10px;
+}
+
+.module > header {
+  margin-bottom: 14px;
+}
+
+.module h1 {
+  margin: 6px 0;
+  font-size: clamp(34px, 10vw, 48px);
+}
+
+.module header p {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.mobile-app-banner {
+  margin: 0 0 12px;
+  padding: 13px 14px;
+  border: 1px solid #706f36;
+  background: #202619;
+}
+
+.mobile-app-banner b,
+.mobile-app-banner span {
+  display: block;
+}
+
+.mobile-app-banner b {
+  color: #ffcc01;
+  font-size: 12px;
+}
+
+.mobile-app-banner span {
+  margin-top: 3px;
+  color: #d4d8ce;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.applicant-bar {
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 13px;
+}
+
+.applicant-bar p {
+  grid-column: 1;
+}
+
+.applicant-bar button {
+  width: 100%;
+}
+
+.applicant-workflow {
+  padding: 13px;
+}
+
+.applicant-workflow > header {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.applicant-workflow > div,
+.cards,
+.split,
+.twocol,
+.memo,
+.statement-grid,
+.icd-workspace,
+.dbm-layout,
+.applemdt-sections {
+  grid-template-columns: 1fr !important;
+}
+
+.cards {
+  gap: 9px;
+}
+
+.card {
+  min-height: 104px;
+  grid-template-columns: 48px 1fr 18px;
+  gap: 11px;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+.card > span {
+  width: 42px;
+  height: 52px;
+  font-size: 25px;
+}
+
+.card h2 {
+  margin-bottom: 4px;
+  font-size: 21px;
+}
+
+.card p {
+  font-size: 11px;
+}
+
+.card small {
+  margin-top: 8px;
+  padding-top: 7px;
+  font-size: 8px;
+}
+
+button,
+label,
+select {
+  touch-action: manipulation;
+}
+
+.field input,
+.field select,
+.field textarea,
+.applemdt-fields input,
+.applemdt-fields select,
+.applemdt-fields textarea,
+.unified-medical-search input,
+.code-search input {
+  min-height: 48px;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.field textarea,
+.applemdt-fields textarea {
+  min-height: 100px;
+}
+
+.primary,
+.statement-formatter,
+.packet-add,
+.section-toggle,
+.dbm-submit,
+.dbm-clear,
+.applemdt-controls button {
+  min-height: 50px;
+}
+
+.unified-medical-search,
+.dd2807-reference,
+.icd-guide,
+.applemdt-intro {
+  padding: 13px;
+}
+
+.unified-medical-search > header,
+.dd2807-reference > header,
+.medical-packet-builder > header,
+.applemdt-intro {
+  grid-template-columns: 1fr;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.pulhes-filters {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.pulhes-filters button {
+  min-width: 58px;
+  min-height: 42px;
+}
+
+.medical-list,
+.split > .detail {
+  min-height: 0;
+}
+
+.medical-list {
+  max-height: 43dvh;
+}
+
+.split > .detail {
+  max-height: none;
+  overflow: visible;
+}
+
+.medical-list button {
+  min-height: 72px;
+}
+
+.detail,
+.form,
+.route,
+.tattoo-detail,
+.code-tool,
+.dbm-questions,
+.dbm-result {
+  padding: 14px;
+}
+
+.detail > label,
+.tattoo-checks label {
+  min-height: 48px;
+}
+
+.charge-builder,
+.route {
+  max-height: none;
+  overflow: visible;
+}
+
+.route {
+  position: static;
+}
+
+.charge-fields,
+.charge-court-fields {
+  grid-template-columns: 1fr !important;
+}
+
+.charge-row {
+  padding: 12px;
+}
+
+.statement-paper,
+.icd-guide,
+.dbm-result {
+  position: static;
+}
+
+.paper pre {
+  min-height: 0;
+  padding: 18px 14px;
+  font-size: 12px;
+}
+
+.tattoo-layout,
+.tattoo-row-card > div,
+.guide-columns,
+.dd2807-groups,
+.applemdt-fields,
+.dbm-questions fieldset > div {
+  grid-template-columns: 1fr !important;
+}
+
+.tattoo-tabs {
+  display: flex;
+  overflow-x: auto;
+}
+
+.tattoo-tabs button {
+  min-width: 175px;
+}
+
+.code-head,
+.code-row {
+  grid-template-columns: 88px 1fr;
+}
+
+.code-table {
+  max-height: 55dvh;
+}
+
+.dbm-questions fieldset {
+  padding: 12px;
+}
+
+.dbm-questions label {
+  min-height: 52px;
+  font-size: 12px;
+}
+
+.applemdt-intro > b {
+  align-self: stretch;
+  text-align: center;
+}
+
+.applemdt-sections fieldset {
+  padding: 14px 12px;
+}
+
+.law-grid-row {
+  grid-template-columns: 1fr;
+}
+
+.law-grid-row input,
+.law-grid-row select {
+  min-height: 48px;
+  font-size: 16px;
+}
+
+.applemdt-controls,
+.dbm-question-actions {
+  grid-template-columns: 1fr;
+}
+
+.section-toggle {
+  padding: 12px;
+}
+
+.section-toggle span b {
+  font-size: 13px;
+}
+
+.section-toggle strong {
+  font-size: 8px;
+}
+
+footer {
+  margin-top: 14px;
+  padding: 10px 12px;
+  font-size: 10px;
+}
+
+@media (min-width: 700px) {
+  .work {
+    border-right: 1px solid #262c24;
+    border-left: 1px solid #262c24;
+  }
+}
+
+@media print {
+  .work {
+    max-width: none;
+    padding: 0 !important;
+    border: 0;
+  }
+}

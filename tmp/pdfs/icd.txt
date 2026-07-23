@@ -1,0 +1,67 @@
+ICD-10     Diagnosis
+A09        Infectious gastroenteritis and colitis, unspecified
+A60.00     Herpesviral infection of urogenital system, unspecified
+A63.0      Anogenital (venereal) warts
+D18.01     Hemangioma of skin and subcutaneous tissue
+D23.9      Other benign neoplasm of skin, unspecified
+E55.9      Vitamin D deficiency, unspecified
+F07.81     Postconcussional syndrome
+G04.90     Encephalitis and encephalomyelitis, unspecified
+K52.9      Noninfective gastroenteritis and colitis, unspecified
+L08.9      Local infection of the skin and subcutaneous tissue, unspecified
+L20.84     intrinsic (allergic) eczema
+L20.9      Atopic dermatitis, unspecified
+M12.50     Traumatic arthopathy, unspecified site
+M12.569    Traumatic arthropathy, unspecified knee
+M22.40     Chrondromalacia patellae, unspecified knee
+M23.50     Chronic instability of knee, unspecified knee (recurrent ACL reconstruction)
+M24.10     Other articular cartilage disorders, site unspecified
+M24.28     Grade III or grave IV chondromalacia with History of associated surgery, any other site
+M25.639    Stiffness of unspecified wrist, not elsewhere classified
+M25.673    Stiffness of ankle, NEC
+M26.4      Malocclusion, unspecified (can close mouth without issue)
+S02.91     Unspecified fracture of skull
+S02.91XS   Unspecified fracture of skull, sequela
+S06.0X0S   Concussion without loss of consciousness, sequela
+S06.0X1S   Concussion with loss of consciousness of 30 minutes or less, sequela
+S06.0X95   Concussion with loss of consciousness of unspecified duration, sequela
+S43.003S   Unspecified subluxation of unspecified shoulder joint
+S43.006S   Unspecified dislocation of unspecified shoulder joint
+S53.003S   Unspecified Subluxation of Either Radial Head At The Elbow
+S53.006S   Unspecified Dislocation of Either Radial Head at the Elbow
+S53.103S   Unspecified Subluxation of Either Ulnohumeral Elbow Joint
+S53.106S   Unspecified dislocation of unspecified ulnohumeral joint, sequela
+S63.003S   Unspecified subluxation of unspecified wrist and hand
+S83.103    Patella dislocation
+S83.419S   Sprain of medial collateral ligament of unspecified knee, sequela
+S83.429S   Sprain of lateral collateral ligament of unspecified knee, sequela
+S83.519S   Sprain anterior cruciate ligament, unspecified knee, sequela
+S83.529S   Sprain posterior cruciate ligament, unspecified knee, sequela
+T84.89XS   Retained hardware from orthopedic surgery
+Z87.820    Personal history of traumatic brain injury
+Z91.013    Allergy to seafood
+Z91.018    Allergy to other foods
+Z94.9      Tissue allograft (orthopedic procedure)
+Z96.60     Presence of unspecified orthopedic joint implant
+L30.9      Dermatitis, unspecified
+L70.0      Acne vulgaris
+L72.0     Epidermal cyst
+L72.3     Sebaceous cyst
+L73.1     Pseudofolliculitis barbae
+L91.0     Hypertrophic scar
+M20.10    Hallus valgus
+M21.40    Flat foot [pes planus], unspecified foot
+N39.0     Urinary tract infection, site not specified
+N30.90    Cystitis, unspecified without hematuria
+N30.91    Cystitis, unspecied with hematuria
+N34.1     Nonspecific urethritis
+N45.1     Epididymitis
+N45.2     Orchitis
+N47.1     Phimosis
+N88.9     Noninflammatory disorder of cervix uteri, unspecified
+R30.0     Dysuria
+R87.619   Unspecified abnormal cytological findings in specimens from cervix uteri
+U07.1     Covid-19
+Z88.0     Allergy to Penicillin
+Z88.1     Allergy to (other) antibiotics
+

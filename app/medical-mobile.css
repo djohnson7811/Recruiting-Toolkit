@@ -1,0 +1,154 @@
+.medical-mobile-tabs {
+  position: sticky;
+  top: 58px;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 0.75fr 0.85fr 1.4fr;
+  gap: 5px;
+  margin: 0 0 10px;
+  padding: 7px 0;
+  background: #080b08;
+}
+
+.medical-mobile-tabs button {
+  min-width: 0;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #535b4e;
+  border-radius: 7px;
+  background: #171c16;
+  color: #cdd2c8;
+  padding: 7px 5px;
+  cursor: pointer;
+}
+
+.medical-mobile-tabs button b {
+  min-width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #30382a;
+  color: #cbd777;
+  font: 900 9px var(--font-geist-mono);
+}
+
+.medical-mobile-tabs button span {
+  overflow: hidden;
+  font-size: 8px;
+  font-weight: 950;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.medical-mobile-tabs button.active {
+  border-color: #ffcc01;
+  background: #27301b;
+  color: #ffcc01;
+}
+
+.medical-mobile-tabs button.active b {
+  background: #ffcc01;
+  color: #111;
+}
+
+.medical-tab-search .split {
+  display: block;
+}
+
+.medical-tab-search .split > .detail,
+.medical-tab-search .medical-packet-builder {
+  display: none;
+}
+
+.medical-tab-search .medical-list {
+  max-height: calc(100dvh - 315px);
+  min-height: 360px;
+}
+
+.medical-tab-detail > .unified-medical-search,
+.medical-tab-detail > .pulhes-filters,
+.medical-tab-detail .split > .medical-list,
+.medical-tab-detail .medical-packet-builder {
+  display: none;
+}
+
+.medical-tab-detail .split {
+  display: block;
+}
+
+.medical-tab-detail .split > .detail {
+  display: block;
+  max-height: none;
+  min-height: 0;
+  overflow: visible;
+}
+
+.medical-tab-checklist > .unified-medical-search,
+.medical-tab-checklist > .pulhes-filters,
+.medical-tab-checklist > .split {
+  display: none;
+}
+
+.medical-tab-checklist .medical-packet-builder {
+  display: block;
+  margin-top: 0;
+}
+
+.medical-tab-checklist .medical-packet-builder > .section-toggle {
+  display: none;
+}
+
+.medical-tab-checklist .medical-packet-builder > header {
+  display: block;
+  margin: 0 0 10px;
+  padding: 14px;
+  border: 1px solid #59624f;
+  background: #171c16;
+}
+
+.medical-tab-checklist .medical-packet-builder > header > div:last-child {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.medical-tab-checklist .medical-packet-builder > header > div:last-child b {
+  grid-column: 1 / -1;
+}
+
+.medical-tab-checklist .medical-packet-builder > header button {
+  min-height: 48px;
+}
+
+.medical-tab-checklist .medical-packet {
+  padding: 14px;
+}
+
+.medical-tab-checklist .medical-packet > section {
+  padding: 13px;
+}
+
+.medical-tab-checklist .medical-packet > section > header {
+  grid-template-columns: 30px 1fr;
+}
+
+.medical-tab-checklist .packet-remove {
+  grid-column: 2;
+  justify-self: start;
+}
+
+@media print {
+  .medical-mobile-tabs {
+    display: none !important;
+  }
+
+  .medical-tab-checklist .medical-packet-builder,
+  .medical-tab-checklist .medical-packet {
+    display: block !important;
+  }
+}

@@ -1,0 +1,26 @@
+export type DbmKey="professional"|"financial"|"travel"|"education";
+export const dbmProfiles:Record<DbmKey,{name:string;short:string;description:string;conversation:string[]}>= {
+ professional:{name:"Professional Development",short:"PD",description:"Motivated by career skills, leadership, responsibility, credentials, and a clear path for growth.",conversation:["Which Army jobs best match the skills you want to build?","What leadership responsibilities would help you reach your long-term goals?","Which credentials or technical experience matter most to you?"]},
+ financial:{name:"Financial Security",short:"FS",description:"Motivated by dependable income, benefits, stability, healthcare, retirement, and support for family.",conversation:["Which parts of financial stability matter most right now?","How important are healthcare, housing, and predictable pay to your plan?","What would a stable benefits package allow you or your family to do?"]},
+ travel:{name:"Travel and Adventure",short:"TA",description:"Motivated by new places, challenging experiences, variety, teamwork, and opportunities beyond a typical routine.",conversation:["What kinds of places or experiences are you hoping to explore?","Which physical or team challenges sound most rewarding?","How important is variety compared with a predictable routine?"]},
+ education:{name:"Education Benefits",short:"EB",description:"Motivated by college funding, certifications, training, tuition assistance, and reducing education costs.",conversation:["What degree, certification, or training goal do you want to pursue?","When would you like to begin or continue school?","Which education costs are the biggest obstacle today?"]}
+};
+
+export const dbmQuestions=[
+ {question:"When you picture the next five years, which outcome matters most?",options:[
+  {key:"professional" as const,text:"Building marketable skills and advancing into greater responsibility"},{key:"financial" as const,text:"Creating stable income and dependable benefits"},{key:"travel" as const,text:"Experiencing new places and challenges"},{key:"education" as const,text:"Completing a degree, credential, or technical education"}]},
+ {question:"Which benefit would make an opportunity feel most worthwhile?",options:[
+  {key:"financial" as const,text:"Predictable pay, healthcare, housing support, and long-term security"},{key:"education" as const,text:"Help paying for college, certifications, or future schooling"},{key:"professional" as const,text:"Training that leads to a strong career path"},{key:"travel" as const,text:"Assignments and experiences outside my normal environment"}]},
+ {question:"What is the biggest concern you want your next step to solve?",options:[
+  {key:"education" as const,text:"The cost or accessibility of education"},{key:"professional" as const,text:"Not having a clear career direction or enough experience"},{key:"financial" as const,text:"Uncertain income, expenses, or family financial pressure"},{key:"travel" as const,text:"Feeling stuck in the same routine or place"}]},
+ {question:"Which accomplishment would make you proudest?",options:[
+  {key:"travel" as const,text:"Completing a demanding challenge somewhere new"},{key:"professional" as const,text:"Becoming a respected technical expert or leader"},{key:"education" as const,text:"Earning a degree or valuable certification"},{key:"financial" as const,text:"Building a secure foundation for myself or my family"}]},
+ {question:"What would you most want your family to understand about your decision?",options:[
+  {key:"financial" as const,text:"It provides stability, healthcare, and dependable support"},{key:"professional" as const,text:"It gives me a real career and room to grow"},{key:"education" as const,text:"It creates an affordable path to education"},{key:"travel" as const,text:"It gives me experiences and opportunities I cannot get at home"}]},
+ {question:"Which Army conversation would you want to have first?",options:[
+  {key:"professional" as const,text:"Jobs, training pipelines, promotions, and civilian career transfer"},{key:"education" as const,text:"Tuition assistance, GI Bill benefits, college, and credentials"},{key:"travel" as const,text:"Duty locations, deployments, field training, and unique experiences"},{key:"financial" as const,text:"Pay, bonuses, healthcare, allowances, and retirement"}]},
+ {question:"If two opportunities were otherwise equal, what would break the tie?",options:[
+  {key:"education" as const,text:"The one that leaves me with less education debt"},{key:"travel" as const,text:"The one with more variety and adventure"},{key:"financial" as const,text:"The one with stronger pay and benefits"},{key:"professional" as const,text:"The one with better advancement and skill development"}]},
+ {question:"What sounds most energizing about serving?",options:[
+  {key:"travel" as const,text:"Going new places and doing things most people never experience"},{key:"financial" as const,text:"Having a reliable foundation and taking care of the people who depend on me"},{key:"professional" as const,text:"Growing into a capable professional and leader"},{key:"education" as const,text:"Learning while serving and opening doors for future education"}]}
+];

@@ -1,0 +1,332 @@
+.applemdt-fields label.disabled {
+  opacity: 0.38;
+}
+
+.applemdt-fields label > span i {
+  margin-left: 5px;
+  color: #9da591;
+  font: 800 8px var(--font-geist-mono);
+  font-style: normal;
+}
+
+.applemdt-fields input:disabled,
+.applemdt-fields select:disabled,
+.applemdt-fields textarea:disabled,
+.law-grid-builder input:disabled,
+.law-grid-builder select:disabled {
+  cursor: not-allowed;
+  background: #171a16;
+  color: #747970;
+}
+
+.weight-gauge {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #6e764d;
+  background: #20251c;
+}
+
+.weight-gauge > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.weight-gauge > header small,
+.weight-gauge > header b {
+  display: block;
+}
+
+.weight-gauge > header small {
+  color: #b8c369;
+  font: 800 8px var(--font-geist-mono);
+}
+
+.weight-gauge > header b {
+  margin-top: 4px;
+  color: #ffcc01;
+}
+
+.weight-gauge > header strong {
+  font: 900 11px var(--font-geist-mono);
+}
+
+.gauge-track {
+  position: relative;
+  height: 18px;
+  margin: 22px 10px 14px 0;
+  border: 1px solid #69715d;
+  background: linear-gradient(90deg, #386a2d 0 70%, #d8a934 70% 90%, #853526 90%);
+}
+
+.gauge-track i {
+  display: block;
+  height: 100%;
+  border-right: 8px solid #ffcc01;
+  background: rgba(255, 255, 255, 0.24);
+  box-shadow: 5px 0 0 #111, 8px 0 10px rgba(0, 0, 0, 0.85);
+  transition: width 0.2s ease;
+}
+
+.gauge-track span {
+  position: absolute;
+  top: -17px;
+  transform: translateX(-100%);
+  color: #fff;
+  font: 800 7px var(--font-geist-mono);
+}
+
+.weight-gauge p {
+  margin: 8px 0;
+  color: #e4e8de;
+  font-size: 11px;
+}
+
+.weight-gauge > small {
+  color: #aeb5a7;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.weight-gauge.go {
+  border-color: #6e9e55;
+}
+
+.weight-gauge.nogo {
+  border-color: #c36146;
+}
+
+.weight-gauge.nogo > header b {
+  color: #ff8e71;
+}
+
+.law-grid-builder {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #50584a;
+}
+
+.law-grid-builder.disabled {
+  opacity: 0.38;
+}
+
+.law-grid-builder > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.law-grid-builder > header b {
+  color: #ffcc01;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.law-grid-builder button {
+  border: 1px solid #7b8549;
+  background: #30391f;
+  color: #fff;
+  padding: 8px;
+  font-size: 9px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.law-grid-builder button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.law-grid-head,
+.law-grid-row {
+  display: grid;
+  grid-template-columns: 125px 1fr 180px 1.2fr 34px;
+  gap: 7px;
+}
+
+.law-grid-head {
+  padding: 5px 0;
+  color: #bfc6b8;
+  font-size: 8px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.law-grid-row {
+  margin-bottom: 7px;
+}
+
+.law-grid-row input,
+.law-grid-row select {
+  min-width: 0;
+  border: 1px solid #6b7367;
+  background: #090c09;
+  color: #fff;
+  padding: 8px;
+  font-size: 10px;
+}
+
+.law-grid-row > button {
+  color: #ff9e85;
+  font-size: 16px;
+}
+
+.education-flag {
+  margin-top: 14px;
+  padding: 12px;
+  border-left: 4px solid #d84f32;
+  background: #3d211c;
+  color: #ffe8df;
+  font-size: 11px;
+}
+
+.education-flag b {
+  display: block;
+  margin-bottom: 4px;
+  color: #ff8f75;
+}
+
+.preline {
+  white-space: pre-line;
+}
+
+.applemdt-onepage {
+  display: none;
+}
+
+.applemdt-print strong.review,
+.applemdt-print > header .review {
+  color: #d00000 !important;
+  font-weight: 950;
+}
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.25in;
+  }
+
+  .applemdt-print {
+    font-size: 8pt;
+  }
+
+  .applemdt-print > header {
+    align-items: center;
+    padding-bottom: 6px;
+    border-bottom-width: 2px;
+  }
+
+  .applemdt-print > header h2 {
+    margin: 1px 0;
+    font-size: 16pt;
+  }
+
+  .applemdt-print > header p,
+  .applemdt-print > header small {
+    font-size: 7pt;
+  }
+
+  .applemdt-print > header > div:last-child {
+    padding: 5px 8px;
+    font-size: 7pt;
+  }
+
+  .applemdt-print > table,
+  .applemdt-print > section {
+    display: none !important;
+  }
+
+  .applemdt-onepage {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    margin-top: 7px;
+  }
+
+  .applemdt-onepage > section {
+    min-height: 0;
+    padding: 6px 7px;
+    border: 1px solid #777;
+    break-inside: avoid;
+  }
+
+  .applemdt-onepage > section > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #aaa;
+  }
+
+  .applemdt-onepage > section > header b {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 8pt;
+  }
+
+  .applemdt-onepage > section > header b span {
+    width: 16px;
+    height: 16px;
+    display: inline-grid;
+    place-items: center;
+    background: #111;
+    color: #fff;
+    font-size: 7pt;
+  }
+
+  .applemdt-onepage > section > header strong {
+    font-size: 7pt;
+  }
+
+  .applemdt-onepage > section p {
+    margin: 4px 0 0;
+    font-size: 7pt;
+    line-height: 1.25;
+  }
+
+  .applemdt-onepage > section small {
+    display: block;
+    margin-top: 3px;
+    color: #d00000 !important;
+    font-size: 6.5pt;
+    font-weight: 900;
+    line-height: 1.15;
+  }
+
+  .applemdt-print > footer {
+    margin-top: 7px;
+    padding: 7px 9px;
+    font-size: 7pt;
+  }
+
+  .applemdt-print > footer p {
+    margin: 3px 0;
+  }
+
+  .applemdt-print strong.review,
+  .applemdt-print > header .review {
+    color: #d00000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+@media (max-width: 850px) {
+  .law-grid-head {
+    display: none;
+  }
+
+  .law-grid-row {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    border: 1px solid #50584a;
+  }
+
+  .law-grid-row > button {
+    justify-self: start;
+  }
+}

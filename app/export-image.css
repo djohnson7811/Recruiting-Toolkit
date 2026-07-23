@@ -1,0 +1,29 @@
+.statement-paper > div:first-child {
+  height: auto;
+  min-height: 50px;
+  flex-wrap: wrap;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.statement-paper > div:first-child button {
+  min-height: 36px;
+}
+
+.moral-export-content {
+  background: #ffffff;
+  color: #111111;
+}
+
+.moral-export-content pre {
+  background: #ffffff;
+  color: #111111;
+}
+
+.applemdt-print-actions {
+  flex-wrap: wrap;
+}
+
+.applemdt-print-actions button {
+  min-width: 130px;
+}
