@@ -1,0 +1,23 @@
+RECRUITING TOOLKIT HOMEPAGE UPDATE
+
+Upload both files into the app folder of your GitHub repository:
+
+1. app/homepage-refresh.css
+   - This is a new file.
+
+2. app/layout.tsx
+   - Replace the existing layout.tsx with this file.
+   - The only functional change is the added final import:
+     import "./homepage-refresh.css";
+
+This update provides:
+- Four cards per row on wide desktop screens
+- Two cards per row on laptops and tablets
+- One card per row on phones
+- Stronger gold hover and focus treatment
+- Clear OPEN indicator on hover
+- Better title sizing and spacing
+- More consistent card hierarchy
+- Improved mobile alignment
+
+No page logic or waiver data is changed.
