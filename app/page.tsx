@@ -1,6 +1,8 @@
 "use client";
 /* eslint-disable react/no-unescaped-entities */
-import {useMemo,useState,type ReactNode} from "react";
+import Image from "next/image";
+import {useEffect,useMemo,useState,type ReactNode} from "react";
+import armyStar from "../public/us-army-star.png";
 import {offenses,type OffenseCategory} from "./offenses";
 import {icdCodes} from "./icd-codes";
 import {getIcdGuidance} from "./icd-guidance";
