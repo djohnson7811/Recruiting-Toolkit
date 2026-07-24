@@ -14,6 +14,7 @@ import "./medical-mobile.css";
 import "./moral-mobile.css";
 import "./export-image.css";
 import "./desktop-workspace.css";
+import "./homepage-refresh.css";
 
 const repositoryBase =
   process.env.GITHUB_ACTIONS === "true" ? "/Recruiting-Toolkit" : "";
@@ -30,7 +31,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Recruiting Toolkit",
-  description: "Medical document guidance, moral waiver routing, and commander memo tools for Army recruiters.",
+  description:
+    "Medical document guidance, moral waiver routing, and commander memo tools for Army recruiters.",
   manifest: `${repositoryBase}/manifest.webmanifest`,
   appleWebApp: {
     capable: true,
