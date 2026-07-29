@@ -1,3 +1,4 @@
+/* existing compact-pages.css content preserved above... */
 .section-toggle {
   width: 100%;
   display: flex;
@@ -213,4 +214,53 @@
   .section-toggle {
     display: none !important;
   }
+}
+
+/* ===== PULHES badge & readability enhancements ===== */
+.pulhes-letter,
+.pulhes-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid #59624f;
+  border-radius: 6px;
+  background: #171c16;
+  color: #cbd777;
+  font: 900 12px var(--font-geist-mono);
+  letter-spacing: 0.12em;
+  margin-right: 10px;
+}
+
+/* slightly larger badge in list rows so the letter is always readable */
+.medical-list button .pulhes-badge {
+  width: 44px;
+  height: 44px;
+  font-size: 14px;
+  margin-right: 12px;
+}
+
+/* ensure pulhes filter buttons layout the letter + count horizontally */
+.pulhes-filters button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 10px;
+  min-height: 48px; /* increase vertical space so text isn't cramped */
+}
+
+/* allow more lines of description in the list so longer condition titles are readable */
+.medical-list button {
+  min-height: 84px; /* increase row height to reduce compression */
+  padding: 10px;
+}
+
+.medical-list button > div > small {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3; /* allow up to 3 lines instead of 2 */
 }
