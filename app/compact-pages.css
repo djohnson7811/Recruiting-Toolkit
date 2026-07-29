@@ -76,7 +76,7 @@
 }
 
 .medical-list button {
-  min-height: 62px;
+  min-height: 100px; /* increased to fit more lines */
   padding: 8px;
 }
 
@@ -84,7 +84,7 @@
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 4; /* allow up to 4 lines instead of 3 */
 }
 
 .split > .detail {
@@ -254,7 +254,7 @@
 
 /* allow more lines of description in the list so longer condition titles are readable */
 .medical-list button {
-  min-height: 84px; /* increase row height to reduce compression */
+  min-height: 100px; /* increase row height to reduce compression */
   padding: 10px;
 }
 
@@ -262,5 +262,5 @@
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3; /* allow up to 3 lines instead of 2 */
+  -webkit-line-clamp: 4; /* allow up to 4 lines instead of 3 */
 }
