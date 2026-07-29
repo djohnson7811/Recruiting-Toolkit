@@ -602,6 +602,52 @@
   .work > footer {
     margin-top: 24px;
   }
+
+  /* ===== Desktop: PULHES badge & readability adjustments ===== */
+  .pulhes-letter,
+  .pulhes-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid #59624f;
+    border-radius: 6px;
+    background: #171c16;
+    color: #cbd777;
+    font: 900 14px var(--font-geist-mono);
+    letter-spacing: 0.12em;
+    margin-right: 12px;
+  }
+
+  .medical-list button .pulhes-badge {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+    margin-right: 14px;
+  }
+
+  .pulhes-filters button {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 12px;
+    min-height: 52px;
+  }
+
+  .medical-list button {
+    min-height: 96px;
+    padding: 12px;
+  }
+
+  .medical-list button > div > small {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
 }
 
 @media print {
